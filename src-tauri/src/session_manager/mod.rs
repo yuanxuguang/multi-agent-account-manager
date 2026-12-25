@@ -39,7 +39,7 @@ use tokio::sync::Mutex;
 use url::Url;
 use uuid::Uuid;
 
-pub const APP_TITLE: &str = "叠号";
+pub const APP_TITLE: &str = "叠号 Studio";
 const MAX_GROUP_MEMBERS: usize = 30;
 const BROWSER_LOGIN_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(600);
 const REVIEW_INLINE_CHAR_LIMIT: usize = 1200;
@@ -2568,12 +2568,12 @@ impl SessionManager {
   }
 
   #[cfg(desktop)]
-  pub(crate) fn register_desktop_stop_shortcut(app: &AppHandle) {
+  fn register_desktop_stop_shortcut(app: &AppHandle) -> Result<(), String> {
     use tauri::Emitter;
     use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
     let gs = app.global_shortcut();
-    let _ = gs.on_shortcut("CommandOrControl+Shift+Escape", |app_cb, _hotkey, event| {
+    gs.on_shortcut("Control+Alt+Shift+Escape", |app_cb, _hotkey, event| {
       if event.state == ShortcutState::Pressed {
         crate::desktop_tools::trigger_emergency_stop();
         let _ = app_cb.emit(
@@ -2587,7 +2587,8 @@ impl SessionManager {
           },
         );
       }
-    });
+    })
+    .map_err(|e| format!("急停快捷键 Ctrl+Alt+Shift+Esc 注册失败: {e}"))
   }
 
   #[cfg(desktop)]
@@ -2599,7 +2600,7 @@ impl SessionManager {
 
       let gs = app_handle.global_shortcut();
       let _ = gs.unregister_all();
-      Self::register_desktop_stop_shortcut(&app_handle);
+      Self::register_desktop_stop_shortcut(&app_handle)?;
       if trimmed.is_empty() {
         return Ok(false);
       }
@@ -3178,7 +3179,7 @@ impl SessionManager {
         let mut locked = self.inner.lock().await;
         locked.notice = Some(err);
       }
-      #[cfg(any(target_os = "macos", windows))]
+      #[cfg(windows)]
       {
         let mgr_cue = Arc::clone(self);
         let app_cue = app.clone();

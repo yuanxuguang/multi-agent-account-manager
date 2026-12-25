@@ -305,7 +305,7 @@ impl SessionManager {
     Ok(snap)
   }
 
-  #[cfg(desktop)]
+  #[cfg(windows)]
   pub(super) async fn ensure_cue_listener(self: &Arc<Self>, app: &AppHandle) -> Result<(), String> {
     let app_data_dir = { self.inner.lock().await.app_data_dir.clone() };
     let mgr = Arc::clone(self);
@@ -909,8 +909,13 @@ impl SessionManager {
       )
     };
 
-    #[cfg(target_os = "ios")]
+    #[cfg(any(target_os = "macos", target_os = "ios"))]
     {
+      // Keep the callback scoped to this login without claiming the system-wide cuedev:// handler.
+      #[cfg(target_os = "macos")]
+      let callback_url =
+        platform::authenticate_macos_web_session(app, auth_url, "cuedev".to_string(), true).await?;
+      #[cfg(target_os = "ios")]
       let callback_url = platform::mobile::authenticate_web_session(app, &auth_url, "cue", false).await?;
       let token = self
         .resolve_cue_callback_token(&uuid, &callback_url, Some(&nonce))
@@ -918,7 +923,7 @@ impl SessionManager {
       return self.apply_cue_token_and_verify(app, &uuid, &token).await;
     }
 
-    #[cfg(any(target_os = "macos", windows, target_os = "android"))]
+    #[cfg(any(windows, target_os = "android"))]
     {
       #[cfg(desktop)]
       self.ensure_cue_listener(app).await?;

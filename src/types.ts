@@ -854,44 +854,6 @@ export interface ManagerSnapshot {
   cloudAccount?: CloudAccountSnapshot;
 }
 
-export interface UpdateCheckResult {
-  currentVersion: string;
-  latestVersion: string;
-  hasUpdate: boolean;
-  releaseNotes: string;
-  pubDate: string | null;
-  downloadUrl: string | null;
-  sha256: string | null;
-  filename: string | null;
-  size: number | null;
-  releasePageUrl: string;
-  minSupportedVersion?: string | null;
-  minVersionEnforceAtMs?: number | null;
-  minVersionNotice?: string | null;
-  forceUpdateRequired?: boolean;
-  graceUpdateRequired?: boolean;
-  hotUpdateAvailable?: boolean;
-  hotUpdateVersion?: string | null;
-  hotUpdateNotes?: string | null;
-  hotUpdateChangedFiles?: number;
-  hotUpdateTotalFiles?: number;
-  hotUpdateChangedBytes?: number;
-  activeHotVersion?: string | null;
-}
-
-export interface UpdateProgressEvent {
-  stage: string;
-  downloaded: number;
-  total: number | null;
-  percent: number | null;
-  message: string;
-}
-
-export interface InstallUpdateOutcome {
-  status: string;
-  message: string;
-}
-
 export interface DownloadNoticeEvent {
   id: number;
   filename: string;
@@ -908,182 +870,6 @@ export interface ExportSyncBundleResponse {
   cookieAccountCount: number;
 }
 
-export interface SponsorItem {
-  id: string;
-  name: string;
-  logoUrl: string;
-  logoDarkUrl?: string;
-  bannerUrl?: string;
-  posterUrl?: string;
-  sidebarImageUrl?: string;
-  mobileBannerUrl?: string;
-  mobileBannerEnUrl?: string;
-  desktopBannerUrl?: string;
-  desktopBannerEnUrl?: string;
-  bannerTone?: "default" | "blue" | "emerald" | "amber" | string;
-  category: string;
-  tagline: string;
-  perks: string[];
-  placements: string[];
-  featured?: boolean;
-  badge?: string;
-  badgeTone?: "accent" | "hot" | "new" | string;
-  couponCode: string;
-  couponNote?: string;
-  platforms?: string[];
-  minVersion?: string;
-  maxVersion?: string;
-  ctaText: string;
-  linkUrl: string;
-  weight: number;
-  durationSec?: number;
-  enabled: boolean;
-  visibility?: "admin_only" | "public" | string;
-  startAtMs: number;
-  endAtMs: number;
-}
-
-export interface SponsorsPayload {
-  enabled: boolean;
-  visibility?: "off" | "admin_only" | "public" | string;
-  previewMode?: boolean;
-  bannerDismissible?: boolean;
-  sidebarLayout?: "carousel" | "dual" | string;
-  carouselIntervalSec?: number;
-  carouselOrder?: "weight" | "manual" | string;
-  entryText: string;
-  entryBadge: string;
-  title: string;
-  subtitle: string;
-  items: SponsorItem[];
-  version: number;
-  updatedAtMs: number;
-}
-
-export interface AnnouncementItem {
-  id: string;
-  title: string;
-  titleEn?: string;
-  body: string;
-  bodyEn?: string;
-  level: "info" | "warn" | "urgent" | string;
-  displayMode: "banner" | "modal" | string;
-  actionText?: string;
-  actionTextEn?: string;
-  actionUrl?: string;
-  pinned?: boolean;
-  updatedAtMs: number;
-}
-
-export interface AnnouncementsPayload {
-  version: number;
-  updatedAtMs: number;
-  items: AnnouncementItem[];
-}
-
-export interface LotteryPrize {
-  name: string;
-  nameEn?: string;
-  kind: string;
-  value: string;
-  count: number;
-  linkUrl: string;
-}
-
-export interface LotteryRound {
-  id: string;
-  title: string;
-  titleEn?: string;
-  description: string;
-  descriptionEn?: string;
-  prizes: LotteryPrize[];
-  status: string;
-  visibility?: "off" | "admin_only" | "public" | string;
-  requireDevice: boolean;
-  requireEmail: boolean;
-  minAccountAgeHours: number;
-  startAtMs: number;
-  drawAtMs: number;
-  drawnAtMs: number;
-  createdAtMs: number;
-  entryCount: number;
-  winnerCount: number;
-}
-
-export interface LotteryWinPayload {
-  nodeType?: "subscription" | "single" | string;
-  format?: "subscription" | "single" | string;
-  url?: string;
-  region?: string;
-  expireHint?: string;
-  expireNote?: string;
-  platform?: string;
-  username?: string;
-  password?: string;
-  totp?: string;
-  loginUrl?: string;
-  extra?: string;
-  code?: string;
-  redeemUrl?: string;
-  days?: number;
-  newExpiresAtMs?: number;
-  permanent?: boolean;
-  note?: string;
-}
-
-export interface LotteryWinItem {
-  id: string;
-  roundId: string;
-  roundTitle: string;
-  roundTitleEn?: string;
-  prizeName: string;
-  prizeNameEn?: string;
-  prizeKind: string;
-  prizeValue: string;
-  rewardCode: string;
-  linkUrl: string;
-  status: string;
-  payload?: LotteryWinPayload;
-  adminNote?: string;
-  createdAtMs: number;
-  issuedAtMs?: number;
-  claimedAtMs?: number;
-}
-
-export interface LotteryPublicWinner {
-  usernameMasked: string;
-  prizeName: string;
-  prizeNameEn?: string;
-  prizeKind: string;
-}
-
-export interface LotteryCurrentPayload {
-  loggedIn: boolean;
-  previewMode?: boolean;
-  needEmailBind: boolean;
-  unclaimedCount?: number;
-  round: LotteryRound | null;
-  joined: boolean;
-  eligible: boolean;
-  ineligibleReason: string;
-  myWin: LotteryWinItem | null;
-  myWins: LotteryWinItem[];
-  winners: LotteryPublicWinner[];
-}
-
-export interface MyWinsPayload {
-  loggedIn: boolean;
-  unclaimedCount: number;
-  items: LotteryWinItem[];
-}
-
-export interface LotteryJoinResult {
-  roundId: string;
-  joined: boolean;
-  alreadyJoined: boolean;
-  entryCount: number;
-}
-
 export interface SyncImportSummary {
   addedAccounts: number;
   updatedAccounts: number;
@@ -1094,24 +880,6 @@ export interface SyncImportSummary {
   mergedProxyPools?: number;
   mergedMcpServers?: number;
   restoredAppConfig?: boolean;
-}
-
-export interface SpecialThanksItem {
-  name: string;
-  avatarDataUrl?: string | null;
-  note?: string | null;
-}
-
-export interface SpecialThanksInfo {
-  title: string;
-  subtitle: string;
-  footerTip: string;
-  updatedAt?: string | null;
-  qq: SpecialThanksItem[];
-  wechat: SpecialThanksItem[];
-  alipay: SpecialThanksItem[];
-  binance: SpecialThanksItem[];
-  source: string;
 }
 
 export interface ImportSyncBundleResponse {
@@ -1170,22 +938,6 @@ export interface WebDavPushResult {
   accountCount: number;
   cookieAccountCount: number;
   sizeBytes: number;
-}
-
-export interface CommunityQrInfo {
-  title: string;
-  subtitle: string;
-  qrDataUrl: string | null;
-  wechatQrDataUrl: string | null;
-  qr2DataUrl?: string | null;
-  wechatQr2DataUrl?: string | null;
-  wechatId: string;
-  qqGroup2?: string;
-  telegramUrl: string;
-  groupTip: string;
-  githubUrl: string;
-  updatedAt: string | null;
-  source: string;
 }
 
 export interface DiagnosticPreview {

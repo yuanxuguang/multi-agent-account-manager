@@ -167,14 +167,7 @@ impl Default for WebDavConfig {
 }
 
 pub fn default_global_shortcut() -> String {
-  #[cfg(target_os = "macos")]
-  {
-    "CommandOrControl+Shift+M".to_string()
-  }
-  #[cfg(not(target_os = "macos"))]
-  {
-    "CommandOrControl+Shift+M".to_string()
-  }
+  "CommandOrControl+Alt+Shift+M".to_string()
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

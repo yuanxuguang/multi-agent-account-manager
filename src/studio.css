@@ -1,0 +1,271 @@
+/* Studio desktop. Preserve the host's WebView bounds and macOS title-bar inset. */
+:root .desktop-shell.wx-desktop,
+:root[data-theme="dark"] .desktop-shell.wx-desktop {
+  --primary: #1f6f5e;
+  --primary-hover: #185a4c;
+  --primary-text: #185f51;
+  --primary-soft: rgb(31 111 94 / 10%);
+  --rail-bg: #eeede8;
+  --list-bg: #f6f5f1;
+  --stage-bg: #faf9f6;
+  --surface-elevated: #fff;
+  --text-main: #1a221f;
+  --text-sub: #515e59;
+  --text-muted: #69756f;
+  --border: rgb(26 45 36 / 10%);
+  --border-strong: rgb(26 45 36 / 17%);
+  --card-hover: rgb(26 45 36 / 5%);
+  --card-active-border: rgb(31 111 94 / 28%);
+  --online: #229764;
+  --soft-shadow: 0 2px 5px rgb(22 42 34 / 4%);
+  --wx-text: var(--text-main);
+  --wx-text-sub: var(--text-sub);
+  --wx-text-muted: var(--text-muted);
+  --wx-rail-icon: var(--text-sub);
+  --wx-rail-active: var(--primary-text);
+  --wx-rail-hover: var(--card-hover);
+  --wx-rail-hover-text: var(--text-main);
+  --wx-rail-divider: var(--border);
+  --wx-rail-bg: var(--rail-bg);
+  --wx-list-bg: var(--list-bg);
+  --wx-list-hover: var(--card-hover);
+  --wx-list-active: var(--surface-elevated);
+  --wx-stage-bg: var(--stage-bg);
+  --wx-header-bg: var(--stage-bg);
+  --wx-drawer-bg: var(--list-bg);
+  --wx-composer-bg: var(--stage-bg);
+  --wx-card-bg: var(--surface-elevated);
+  --wx-input-bg: var(--surface-elevated);
+  --wx-accent: var(--primary-text);
+  --wx-green: var(--primary-text);
+  --wx-border: var(--border);
+  --lg-item-bg: var(--surface-elevated);
+  --lg-item-hover: var(--card-hover);
+  --lg-lens-bg: var(--primary-soft);
+  --lg-lens-border: transparent;
+  --lg-lens-shadow: none;
+  --glass-surface: var(--stage-bg);
+  --glass-surface-strong: var(--surface-elevated);
+  --glass-inner-border: var(--border);
+  --glass-border: var(--border);
+  --glass-shadow: none;
+  --glass-modal-shadow: 0 18px 70px rgb(12 32 25 / 16%);
+  background: var(--rail-bg);
+}
+
+:root[data-theme="dark"] .desktop-shell.wx-desktop {
+  --primary: #256e60;
+  --primary-hover: #277968;
+  --primary-text: #80d2b9;
+  --primary-soft: rgb(91 184 162 / 15%);
+  --rail-bg: #121514;
+  --list-bg: #191d1c;
+  --stage-bg: #1d2120;
+  --surface-elevated: #262c2a;
+  --text-main: #ebefec;
+  --text-sub: #bdc7c1;
+  --text-muted: #97a59e;
+  --border: rgb(235 255 244 / 9%);
+  --border-strong: rgb(235 255 244 / 17%);
+  --card-hover: rgb(235 255 244 / 6%);
+  --card-active-border: rgb(91 184 162 / 38%);
+  --online: #34b77e;
+}
+
+.wx-desktop :is(.wx-rail, .wx-middle-col, .wx-stage, .glass-topbar, .wx-split-social-list-col, .wx-split-social-pane) {
+  border-radius: 13px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.wx-desktop .wx-rail,
+.wx-desktop .wx-middle-col { background: var(--list-bg); }
+.wx-desktop .wx-stage { background: var(--stage-bg); }
+.wx-desktop .glass-topbar {
+  background: transparent;
+  border-color: transparent;
+  padding-right: 3px;
+}
+.wx-desktop .glass-topbar-title { font-size: 15px; letter-spacing: -.3px; }
+.glass-topbar-title > span { color: var(--primary-text); font-weight: 560; }
+.wx-desktop .glass-topbar-brand-img { width: 27px; height: 27px; }
+.wx-desktop .lg-topbar-nav-chips {
+  border-left: 1px solid var(--border-strong);
+  padding-left: 14px;
+  margin-left: 10px;
+  gap: 3px;
+}
+.wx-desktop .lg-topbar-chip {
+  background: transparent;
+  color: var(--text-sub);
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  height: 30px;
+}
+.wx-desktop .lg-topbar-chip:hover,
+.wx-desktop .wx-plus-btn:hover { background: var(--card-hover); }
+.wx-desktop .lg-topbar-chip.active, .wx-desktop .wx-plus-btn.active {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.wx-desktop :is(.glass-seg-pill, .glass-account-pill, .glass-cmd-pill, .glass-icon-pill, .wx-mode-seg) {
+  border-radius: 8px;
+  box-shadow: none;
+  background: var(--list-bg);
+  border-color: var(--border);
+}
+.wx-desktop .glass-seg-pill .lg-lens, .wx-desktop .glass-seg-btn { border-radius: 5px; }
+.wx-desktop .glass-seg-pill { --lg-lens-bg: var(--surface-elevated); --lg-lens-shadow: var(--soft-shadow); }
+.wx-desktop .glass-seg-btn.active { color: var(--primary-text); }
+.wx-desktop .wx-middle-col :is(.wx-search-bar,.wx-list-scroll) { border-radius: 13px; }
+:root .wx-desktop .wx-seam-toggle-btn {
+  background: var(--surface-elevated);
+  color: var(--text-sub);
+  box-shadow: var(--soft-shadow);
+}
+:root .wx-desktop .wx-seam-toggle-btn:hover {
+  background: var(--list-bg);
+  color: var(--primary-text);
+}
+.wx-desktop .wx-search-bar { background: transparent; gap: 5px; border-bottom: 0; }
+.wx-desktop .wx-search-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  height: 32px;
+}
+.wx-desktop .wx-search-box:focus-within { border-color: var(--primary-text); }
+.wx-desktop .wx-plus-btn { background: transparent; }
+.wx-desktop #desktop-quick-plus-btn { background: var(--primary); color: white; border-radius: 8px; }
+.wx-desktop #desktop-quick-plus-btn:hover { background: var(--primary-hover); }
+.wx-desktop .wx-chat-row {
+  margin: 3px 7px;
+  padding: 11px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.wx-desktop .wx-chat-row.pinned:not(.active):not(:hover) { background: var(--primary-soft); }
+.wx-desktop .wx-chat-row.active {
+  background: var(--surface-elevated);
+  border-color: var(--card-active-border);
+  box-shadow: var(--soft-shadow);
+}
+.wx-desktop .wx-chat-row.active .wx-chat-name { color: var(--primary-text); }
+.wx-desktop .wx-chat-name { font-weight: 600; }
+.wx-desktop .wx-chat-time { font-variant-numeric: tabular-nums; }
+.wx-desktop .wx-chat-avatar:not(.has-photo,.wx-group-avatar-wrap,.warn) {
+  color: var(--primary-text);
+  background: var(--primary-soft);
+}
+.wx-desktop .wx-empty-col { padding: 44px 12px; gap: 6px; text-align: center; }
+.studio-empty-icon { color: var(--text-muted); margin-bottom: 3px; }
+.wx-desktop .wx-empty-text { font-weight: 550; color: var(--text-sub); }
+.studio-empty-hint { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+.wx-desktop :is(.wx-stage-header, .group-chat-header, .cue-direct-header) { background: var(--stage-bg); }
+.wx-desktop .group-bubble.user { color: white; background: var(--primary); box-shadow: none; }
+.wx-desktop .group-messages .group-bubble.assistant {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--soft-shadow);
+}
+.wx-desktop :is(.group-composer, .cue-direct-composer) { background: var(--stage-bg); }
+.wx-desktop .group-send-btn, .wx-desktop .btn { border-radius: 8px; }
+.wx-desktop .group-send-btn { background: var(--primary); }
+.wx-desktop .group-send-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.wx-desktop > .inline-modal .modal-card, .wx-desktop .wx-plus-menu {
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.wx-desktop button:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+/* First account setup */
+.studio-welcome {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: auto;
+  padding: 32px 24px;
+  container-type: inline-size;
+}
+.studio-welcome section {
+  margin: auto;
+  width: min(100%, 500px);
+  text-align: center;
+}
+.studio-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 102px;
+  isolation: isolate;
+}
+.studio-mark::before {
+  content: "";
+  position: absolute;
+  inset: -35px 0;
+  background: radial-gradient(circle, var(--primary-text) .85px, transparent 1px) center / 13px 13px;
+  -webkit-mask-image: radial-gradient(ellipse, #000, transparent 68%);
+  mask-image: radial-gradient(ellipse, #000, transparent 68%);
+  opacity: .32;
+  z-index: -1;
+}
+.studio-mark-image { width: 72px; height: 72px; filter: drop-shadow(0 6px 10px rgb(10 68 58 / 12%)); }
+.studio-welcome h1 { font-size: 25px; font-weight: 630; letter-spacing: -.6px; margin: 8px 0 10px; }
+.studio-welcome p { font-size: 13px; color: var(--text-sub); line-height: 1.65; }
+.studio-providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 28px 0 18px;
+}
+.studio-providers button, .studio-welcome-links button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+.studio-providers button {
+  text-align: left;
+  padding: 13px 16px;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  box-shadow: var(--soft-shadow);
+  transition: border-color .15s, background-color .15s;
+}
+.studio-providers button > span:last-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.studio-providers button > svg { margin-left: auto; color: var(--text-muted); width: 15px; flex-shrink: 0; }
+.studio-providers button:hover { border-color: var(--card-active-border); background: var(--primary-soft); }
+.studio-provider-mark, .studio-custom-mark {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.studio-custom-mark { color: var(--primary-text); background: var(--primary-soft); }
+.studio-welcome-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.studio-welcome-links button {
+  color: var(--text-sub);
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 7px 10px;
+  gap: 6px;
+  border: none;
+  background: transparent;
+}
+.studio-welcome-links button:hover { color: var(--primary-text); background: var(--primary-soft); }
+.studio-welcome-links svg { width: 15px; height: 15px; }
+@container (max-width: 355px) {
+  .studio-providers { grid-template-columns: 1fr; }
+  .studio-welcome h1 { font-size: 20px; }
+}
