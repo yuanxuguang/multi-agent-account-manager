@@ -52,6 +52,7 @@ if (typeof window !== "undefined") {
 }
 import "./styles.css";
 import "./studio.css";
+import "./studio-android.css";
 import {
   attachLiquidLens,
   animateModalMorphClose,
@@ -13941,6 +13942,17 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
   const conflictsHtml = renderConflictsHtml(state);
   const q = mobileMessagesQuery.trim().toLowerCase();
   const effectiveFilter = resolveEffectiveChatFilter(buildChatPlatformFilterPills(state));
+  if (state.platform === "android" && !q && effectiveFilter === "all" &&
+      !state.accounts.length && !state.groupChats.length && !state.externalAgents.length && !state.conflicts.length) {
+    return `
+      <div class="mobile-im-header wx-mob-header">
+        <div class="mobile-im-title">${tHtml("叠号")} <span>Studio</span></div>
+        <button id="mobile-quick-menu-btn" class="ghost-icon-btn mobile-plus-btn" type="button" aria-label="${tHtml("快捷菜单")}">${ICON_PLUS}</button>
+        ${renderMobileQuickMenu(state)}
+      </div>
+      ${renderStudioWelcome(state)}
+    `;
+  }
   const providerMap = new Map(state.providers.map((p) => [p.id, p]));
   const showMobAccountGroupBar = effectiveFilter !== "group" && effectiveFilter !== "external";
   const mobScopeAccounts = showMobAccountGroupBar
@@ -14288,7 +14300,7 @@ function renderMobileMessagesTab(state: ManagerSnapshot): string {
 
   return `
     <div class="mobile-im-header wx-mob-header">
-      <div class="mobile-im-title">${tHtml("叠号")}</div>
+      <div class="mobile-im-title">${tHtml("叠号")}${state.platform === "android" ? " <span>Studio</span>" : ""}</div>
       <div class="mobile-im-header-actions">
         <button id="mobile-chat-multiselect-btn" class="ghost-icon-btn ${chatMultiSelectMode ? "active" : ""}" type="button" title="${tHtml("多选管理")}" aria-label="${tHtml("多选管理")}">${ICON_MULTI_SELECT}</button>
         <button id="mobile-account-groups-btn" class="ghost-icon-btn ${effectiveGroupFilter !== ACCOUNT_GROUP_ALL ? "active" : ""}" data-open-account-groups="${escapeHtml(effectiveFilter)}" type="button" title="${tHtml("账号分组管理")}" aria-label="${tHtml("账号分组管理")}">${ICON_ACCOUNT_GROUP}</button>
@@ -16153,6 +16165,7 @@ function renderNativeDirectStageCard(
 }
 
 function renderStudioWelcome(state: ManagerSnapshot): string {
+  const android = state.platform === "android";
   const providers = state.providers.filter((p) => !isUnsupportedProvider(p));
   return `
     <main class="studio-welcome">
@@ -16162,21 +16175,21 @@ function renderStudioWelcome(state: ManagerSnapshot): string {
         <p>${tHtml("选择平台登录。你可以为同一平台添加多个独立账号。")}</p>
         <div class="studio-providers">
           ${providers.map((p) => `
-            <button type="button" data-desktop-quick-add="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("新增 {0} 账号", localizeProviderShortName(p)))}">
+            <button type="button" ${android ? "data-quick-add-provider" : "data-desktop-quick-add"}="${escapeHtml(p.id)}" aria-label="${escapeHtml(t("新增 {0} 账号", localizeProviderShortName(p)))}">
               ${renderProviderLogo(p, "studio-provider-mark")}
               <span>${escapeHtml(localizeProviderShortName(p))}</span>
               ${ICON_PLUS}
             </button>
           `).join("")}
-          <button type="button" data-desktop-quick-action="custom-provider">
+          ${android ? "" : `<button type="button" data-desktop-quick-action="custom-provider">
             <span class="studio-custom-mark">${ICON_PLUS}</span>
             <span>${tHtml("自定义站点")}</span>
-          </button>
+          </button>`}
         </div>
         <div class="studio-welcome-links">
-          <button type="button" id="studio-sync-btn">${ICON_SYNC}${tHtml("同步已有账号")}</button>
-          <button type="button" data-desktop-quick-action="external">${ICON_CONTACTS}${tHtml("管理 API / CLI 成员")}</button>
-          <button type="button" data-desktop-quick-action="create-group">${ICON_GROUP}${tHtml("发起群聊")}</button>
+          <button type="button" ${android ? 'data-quick-action="sync"' : 'id="studio-sync-btn"'}>${ICON_SYNC}${tHtml("同步已有账号")}</button>
+          <button type="button" ${android ? "data-quick-action" : "data-desktop-quick-action"}="external">${ICON_CONTACTS}${tHtml("管理 API / CLI 成员")}</button>
+          <button type="button" ${android ? "data-quick-action" : "data-desktop-quick-action"}="create-group">${ICON_GROUP}${tHtml("发起群聊")}</button>
         </div>
       </section>
     </main>
@@ -18074,7 +18087,7 @@ function renderGroupRightStage(state: ManagerSnapshot): string {
                 id="group-chat-input"
                 class="group-chat-input"
                 rows="1"
-                placeholder="${isMobilePlatform(state.platform) ? t("输入消息，@ 点名…") : t("输入消息，输入 @ 可点名成员，输入 / 可调出提示词模板（Enter 发送，Shift+Enter 换行）")}"
+                placeholder="${state.platform === "android" ? t("输入消息") : isMobilePlatform(state.platform) ? t("输入消息，@ 点名…") : t("输入消息，输入 @ 可点名成员，输入 / 可调出提示词模板（Enter 发送，Shift+Enter 换行）")}"
               >${escapeHtml(draftVal)}</textarea>
             </div>
             <button id="group-send-btn" class="btn primary group-send-btn" type="button" ${groupSending ? "disabled" : ""}>${groupSending ? t("发送中…") : t("发送")}</button>
